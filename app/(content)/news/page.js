@@ -1,48 +1,18 @@
-"use client";
 import NewsList from "@/components/news-list"
-import { useEffect, useState } from "react"
 
-export default function NewsPage(){
-   const [isLoading, setIsLoading] = useState(false)
-   const [error, setError] = useState()
-   const [news, setNews] = useState()
-    
-   useEffect(()=>{        
-        async function fetchingData() {
-            setIsLoading(true)
-            const res = await fetch('http://localhost:8080/news')
+export default async function NewsPage(){
+    const res = await fetch('http://localhost:8080/news')
 
-            if (!res.ok) {
-                setError('Failed to fetch news')
-                setIsLoading(false)
-            }
-            const news = await res.json()
-
-             setIsLoading(false)
-             setNews(news)
-             
-        }
-        fetchingData()       
-    },[])
-
-    if (isLoading) {
-        return <p>Loading...</p>
+    if (!res.ok) {
+        throw new Error('Failed to fetch news.')
     }
-
-    if (error) {
-        return <p>{error}</p>
-    }
-
-    let newsContent;
-
-    if (news) {
-        newsContent = <NewsList news={news}/>
-    }
+   
+    const news = await res.json()
 
     return(
         <>
             <h1>News</h1>
-            {newsContent}
+            <NewsList news={news}/>
         </>
     )
 }
