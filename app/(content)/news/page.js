@@ -1,3 +1,4 @@
+"use client";
 import NewsList from "@/components/news-list"
 import { useEffect, useState } from "react"
 
